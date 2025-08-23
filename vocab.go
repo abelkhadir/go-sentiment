@@ -1,4 +1,4 @@
-package gosentiment
+package main
 
 import (
 	"bufio"

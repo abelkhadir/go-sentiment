@@ -1,53 +1,44 @@
 # Go-ONNX Sentiment Classifier
+Run **Python** trained **DistilBERT** sentiment analysis model in **Go** using **ONNX Runtime**.
+Input text, and it outputs **positive** or **negative** sentiment.
 
-A lightweight sentiment analysis program written in **Go** that runs a finetuned **DistilBERT sentiment model** exported to **ONNX Runtime**.
-It takes raw text, tokenizes it using a vocabulary file, feeds it into the ONNX model, and outputs whether the sentiment is **positive** or **negative**.
 
-## 🚀 Features
-
-* Runs ONNX models directly in Go (using [onnxruntime\_go](https://github.com/yalue/onnxruntime_go)).
-* Simple tokenizer that supports `[CLS]`, `[SEP]`, `[UNK]`, and `[PAD]`.
-* Classifies text as **positive** or **negative**.
-* Easy to extend for other NLP tasks.
-
-## 📂 Project Structure
+## ⚡ Benchmark
+Single inference on short text (typical laptop):
 
 ```
-├── main.go                  # Entry point: loads vocab, tokenizes text, runs ONNX model, prints result
-├── vocab.go                 # Loads vocabulary file
-├── utils.go                 # Helper functions (e.g., argmax)
-├── model.go                 # ONNX session setup & inference
-├── sentiment.onnx           # Exported ONNX model (DistilBERT fine-tuned on SST-2)
-├── vocab.txt                # Vocabulary file (from HuggingFace tokenizer)
-├── lib/                     # ONNX Runtime shared libraries
+Python: ~156 ms
+Go (ONNX Runtime): ~567 ms
 ```
+Go is roughly 3.6× slower than Python
 
-The ONNX model can be downloaded directly from:
-[https://huggingface.co/abelkhadir/golang-distilbert-onnx/blob/main/sentiment.onnx](https://huggingface.co/abelkhadir/golang-distilbert-onnx/blob/main/sentiment.onnx)
+## ▶️ Installation & Setup
 
-## ▶️ Usage
-
-### 1. Install Go dependencies
+1. Install Go dependency:
 
 ```bash
 go get github.com/yalue/onnxruntime_go
 ```
 
-### 2. Run
+2. Download the ONNX model (256mb):
 
 ```bash
-$ go run . "i like golang"
+wget https://huggingface.co/abelkhadir/golang-distilbert-onnx/resolve/main/sentiment.onnx
+```
+
+3. Run:
+
+```bash
+go run . "I love Golang"
 ```
 
 Example output:
 
 ```
-Input: "i like golang" → Sentiment: positive
+Input: "I love Golang" → Sentiment: positive
 ```
 
-## 🛠 Exporting the Model
-
-If you want to regenerate the `sentiment.onnx` file:
+## 🛠 Optional: Regenerate ONNX Model
 
 ```python
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
@@ -70,9 +61,3 @@ torch.onnx.export(
     }
 )
 ```
-
-## 📌 Notes
-
-* This is a **simplified tokenizer** (not a full BERT tokenizer). It works if you generate a matching `vocab.txt` from HuggingFace.
-* For production usage, consider implementing **WordPiece/BPE tokenization**.
-* Only **binary sentiment classification** is supported (positive/negative).

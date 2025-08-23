@@ -1,7 +1,10 @@
-package gosentiment
+package main
 
 import (
+	"fmt"
 	"log"
+	"os"
+	"time"
 
 	ort "github.com/yalue/onnxruntime_go"
 )
@@ -30,9 +33,22 @@ func init() {
 	}
 }
 
-// Analyze returns 0 for negative, 1 for positive sentiment
+// Analyze returns negative or positive
 func Analyze(text string) string {
 	tokens, attention := tokenize(text, vocab)
 	label := runSentiment(modelPath, tokens, attention)
 	return label
+}
+
+func main() {
+	if len(os.Args) < 2 {
+		fmt.Println("USAGE: go run \"i love golang\"")
+		return
+	}
+	start := time.Now()           // Start timer
+	result := Analyze(os.Args[1]) // Run analysis
+	elapsed := time.Since(start)  // Measure elapsed time
+
+	fmt.Println(result)
+	fmt.Printf("Execution time: %s\n", elapsed)
 }
