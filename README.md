@@ -3,14 +3,12 @@
 A lightweight sentiment analysis program written in **Go** that runs a finetuned **DistilBERT sentiment model** exported to **ONNX Runtime**.
 It takes raw text, tokenizes it using a vocabulary file, feeds it into the ONNX model, and outputs whether the sentiment is **positive** or **negative**.
 
-
 ## 🚀 Features
 
 * Runs ONNX models directly in Go (using [onnxruntime\_go](https://github.com/yalue/onnxruntime_go)).
 * Simple tokenizer that supports `[CLS]`, `[SEP]`, `[UNK]`, and `[PAD]`.
 * Classifies text as **positive** or **negative**.
 * Easy to extend for other NLP tasks.
-
 
 ## 📂 Project Structure
 
@@ -24,6 +22,8 @@ It takes raw text, tokenizes it using a vocabulary file, feeds it into the ONNX 
 ├── lib/                     # ONNX Runtime shared libraries
 ```
 
+The ONNX model can be downloaded directly from:
+[https://huggingface.co/abelkhadir/golang-distilbert-onnx/blob/main/sentiment.onnx](https://huggingface.co/abelkhadir/golang-distilbert-onnx/blob/main/sentiment.onnx)
 
 ## ▶️ Usage
 
@@ -33,7 +33,7 @@ It takes raw text, tokenizes it using a vocabulary file, feeds it into the ONNX 
 go get github.com/yalue/onnxruntime_go
 ```
 
-### 1. Run
+### 2. Run
 
 ```bash
 $ go run . "i like golang"
@@ -76,4 +76,3 @@ torch.onnx.export(
 * This is a **simplified tokenizer** (not a full BERT tokenizer). It works if you generate a matching `vocab.txt` from HuggingFace.
 * For production usage, consider implementing **WordPiece/BPE tokenization**.
 * Only **binary sentiment classification** is supported (positive/negative).
-
